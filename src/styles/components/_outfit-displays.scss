@@ -1,0 +1,439 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// 5-Piece Outfit Collage (Pages 8, 9, 10)
+.outfit-collage {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: $space-2;
+
+  &--empty {
+    display: block;
+    padding: $space-5;
+    text-align: center;
+    background-color: $color-canvas;
+    border: 1px dashed $color-border;
+    border-radius: $radius-md;
+    color: $color-text-secondary;
+  }
+
+  &__tile {
+    grid-column: span 2;
+    background-color: $color-image-backdrop;
+    border-radius: $radius-md;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__fallback {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: $space-2;
+    font-size: $font-size-meta;
+    text-align: center;
+  }
+
+  &--count-1 &__tile {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+  }
+
+  &--count-2 &__tile,
+  &--count-4 &__tile {
+    grid-column: span 3;
+    aspect-ratio: 1 / 1;
+  }
+
+  &--count-5 &__tile:nth-child(4),
+  &--count-5 &__tile:nth-child(5) {
+    grid-column: span 3;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.outfit-card {
+  @include surface-card($space-4);
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__collage-link {
+    cursor: pointer;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  &__title {
+    font-size: $font-size-card;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__subtitle {
+    font-size: $font-size-meta;
+    color: $color-text-secondary;
+  }
+
+  &__rename-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+
+    .form-input {
+      flex: 1;
+      min-width: 140px;
+      min-height: 36px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-2;
+    padding-top: $space-1;
+  }
+}
+
+// Outfit Detail (Page 10) & Creator (Page 9)
+.outfit-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include desktop-up {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+
+  &__collage {
+    @include surface-card($space-4);
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+}
+
+.outfit-creator {
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-5;
+
+    @include desktop-up {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+  }
+
+  &__subheading {
+    font-size: 1.125rem;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $space-3;
+  }
+
+  &__helper {
+    font-size: $font-size-meta;
+    color: $color-text-secondary;
+    margin-bottom: $space-4;
+  }
+
+  &__sidebar {
+    @include surface-card($space-4);
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @include desktop-up {
+      position: sticky;
+      top: 76px;
+    }
+  }
+}
+
+.slot-rows {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &__thumb {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: $radius-sm;
+    background-color: $color-image-backdrop;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-card;
+    color: $color-text-secondary;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 11px;
+    color: $color-text-secondary;
+  }
+
+  &__name {
+    font-size: $font-size-meta;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    font-size: 11px;
+    color: $color-text-secondary;
+  }
+
+  &__remove {
+    background: transparent;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-sm;
+    font-size: 16px;
+    color: $color-text-secondary;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-canvas;
+      color: $color-text;
+    }
+  }
+}
+
+// Random Generator (Pages 11 & 12)
+.generator-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include desktop-up {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__sub {
+    color: $color-text-secondary;
+    margin-top: -$space-3;
+  }
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: $color-slate-blue;
+    border-radius: 4px;
+  }
+}
+
+.lock-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__label {
+    font-size: $font-size-meta;
+    color: $color-text-secondary;
+  }
+}
+
+.generator-empty-box {
+  @include surface-card($space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-3;
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background-color: $color-canvas;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: $color-text-secondary;
+  }
+
+  p {
+    max-width: 420px;
+    color: $color-text-secondary;
+  }
+}
+
+.generator-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include tablet-up {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.generator-piece-card {
+  @include surface-card($space-3);
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__media {
+    position: relative;
+    background-color: $color-image-backdrop;
+    border-radius: $radius-md;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__lock {
+    position: absolute;
+    top: $space-2;
+    right: $space-2;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-md;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid $color-border;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--active {
+      border-color: $color-slate-blue;
+      background-color: $color-active-tint;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__cat {
+    font-size: $font-size-meta;
+    color: $color-text-secondary;
+  }
+
+  &__name {
+    font-size: $font-size-card;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__locked-label {
+    font-size: $font-size-meta;
+    color: $color-text-secondary;
+  }
+}
+
+.generator-note {
+  @include surface-card($space-4);
+  font-size: $font-size-body;
+  color: $color-text-secondary;
+}
+
+.generator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}

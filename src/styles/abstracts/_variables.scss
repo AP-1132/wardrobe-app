@@ -1,0 +1,82 @@
+// Color Palette (from Foundations)
+$color-canvas: #f7f8f7;
+$color-surface: #ffffff;
+$color-surface-muted: #f2f4f4;
+$color-image-backdrop: #eae7e0;
+
+$color-text: #252b30;
+$color-text-secondary: #69727a;
+$color-text-disabled: #9ba3aa;
+
+$color-border: #dde1e3;
+$color-slate-blue: #506a82;
+$color-slate-blue-hover: #41586d;
+$color-slate-blue-active: #344759;
+$color-active-tint: #eaf0f5;
+
+$color-error: #a04440;
+$color-error-hover: #8c3935;
+$color-error-active: #782f2c;
+$color-error-bg: #fdf4f3;
+$color-error-border: #e3c1bf;
+
+// Semantic Fit Badges & Warnings
+$color-fit-perfect-bg: #e9f2ec;
+$color-fit-perfect-text: #356345;
+$color-fit-big-bg: #eaf0f5;
+$color-fit-big-text: #3e566b;
+$color-fit-small-bg: #f6eee0;
+$color-fit-small-text: #8a6132;
+$color-warning-bg: #f6ebdc;
+$color-warning-text: #7a5328;
+
+// Typography (Inter)
+$font-family-base:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  sans-serif;
+
+$font-size-page-desktop: 2.25rem; // 36px
+$font-size-page-mobile: 1.75rem; // 28px
+$font-size-section: 1.5rem; // 24px
+$font-size-card: 1rem; // 16px
+$font-size-body: 0.875rem; // 14px
+$font-size-meta: 0.75rem; // 12px
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$line-height-body: 1.45;
+
+// Spacing (8px base grid, 4px for small internal details)
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 40px;
+$space-8: 48px;
+$space-9: 64px;
+
+// Layout & Controls
+$container-max-width: 1280px;
+$container-narrow-width: 680px;
+$control-min-height: 44px;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 10px;
+
+// Focus & Elevation
+$focus-ring: 0 0 0 2px $color-slate-blue;
+$shadow-card: 0 1px 2px rgba(37, 43, 48, 0.04);
+$shadow-modal: 0 12px 32px rgba(37, 43, 48, 0.14);
+
+// Breakpoints
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;

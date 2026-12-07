@@ -1,0 +1,104 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: $control-min-height;
+  padding: 0 $space-4;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  @include focus-visible-ring;
+
+  &--full {
+    width: 100%;
+  }
+
+  &--sm {
+    min-height: 36px;
+    padding: 0 $space-3;
+    font-size: $font-size-meta;
+  }
+
+  &--md {
+    min-height: $control-min-height;
+    padding: 0 $space-4;
+  }
+
+  &--lg {
+    min-height: $space-8;
+    padding: 0 $space-5;
+  }
+
+  &--primary {
+    background-color: $color-slate-blue;
+    color: $color-surface;
+
+    &:hover:not(:disabled) {
+      background-color: $color-slate-blue-hover;
+    }
+
+    &:active:not(:disabled) {
+      background-color: $color-slate-blue-active;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-surface;
+    border-color: $color-border;
+    color: $color-text;
+
+    &:hover:not(:disabled) {
+      background-color: $color-canvas;
+    }
+
+    &:active:not(:disabled) {
+      background-color: $color-surface-muted;
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: $color-text;
+
+    &:hover:not(:disabled) {
+      background-color: $color-surface-muted;
+    }
+
+    &:active:not(:disabled) {
+      background-color: $color-border;
+    }
+  }
+
+  &--danger {
+    background-color: $color-error;
+    color: $color-surface;
+
+    &:hover:not(:disabled) {
+      background-color: $color-error-hover;
+    }
+
+    &:active:not(:disabled) {
+      background-color: $color-error-active;
+    }
+  }
+
+  &:disabled {
+    background-color: $color-surface-muted;
+    border-color: $color-border;
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+}

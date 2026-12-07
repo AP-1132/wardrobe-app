@@ -1,0 +1,255 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.app-main {
+  flex: 1;
+  width: 100%;
+
+  &--auth {
+    min-height: 100vh;
+    width: 100%;
+    background-color: $color-canvas;
+  }
+}
+
+.page-container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $space-5 20px $space-8;
+
+  @include desktop-up {
+    padding: $space-7 $space-7 $space-9;
+  }
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-bottom: $space-4;
+
+  @include tablet-up {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  &__title {
+    margin-bottom: $space-1;
+  }
+
+  &__subtitle {
+    font-size: $font-size-body;
+    color: $color-text-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+}
+
+.page-back-row {
+  margin-bottom: $space-5;
+}
+
+.page-loading,
+.page-empty,
+.wardrobe-status {
+  @include surface-card($space-7);
+  text-align: center;
+  color: $color-text-secondary;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  margin-bottom: $space-5;
+
+  &--success {
+    background-color: $color-fit-perfect-bg;
+    border: 1px solid #c6dec9;
+    color: $color-fit-perfect-text;
+  }
+
+  &__close {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+  }
+}
+
+// Reusable White Info Card & Split Detail Layouts (Pages 4, 10, 13)
+.info-card {
+  @include surface-card($space-5);
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__heading {
+    font-size: 1.125rem;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__sub {
+    font-size: $font-size-body;
+    color: $color-text-secondary;
+    margin-top: -$space-2;
+  }
+
+  &__name {
+    font-size: $font-size-card;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-3 0;
+    border-top: 1px solid $color-border;
+    font-size: $font-size-body;
+
+    dt {
+      color: $color-text-secondary;
+    }
+
+    dd {
+      font-weight: $font-weight-medium;
+      color: $color-text;
+    }
+  }
+}
+
+.split-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include tablet-up {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  &__media {
+    background-color: $color-image-backdrop;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-secondary;
+  }
+
+  &__info-column {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+}
+
+// Account Page (Page 13)
+.account-profile-header {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  margin-bottom: $space-5;
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__email {
+    color: $color-text-secondary;
+  }
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include tablet-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.account-fields {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__item {
+    dt {
+      font-size: 11px;
+      font-weight: $font-weight-semibold;
+      letter-spacing: 0.04em;
+      color: $color-text-secondary;
+      margin-bottom: $space-1;
+    }
+
+    dd {
+      font-size: $font-size-body;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.account-name-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  .form-input {
+    flex: 1;
+    min-width: 160px;
+  }
+}

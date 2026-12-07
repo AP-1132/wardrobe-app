@@ -1,0 +1,37 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+h1 {
+  font-size: $font-size-page-mobile;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: $color-text;
+
+  @include desktop-up {
+    font-size: $font-size-page-desktop;
+  }
+}
+
+h2 {
+  font-size: $font-size-section;
+  font-weight: $font-weight-semibold;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: $color-text;
+}
+
+h3 {
+  font-size: $font-size-card;
+  font-weight: $font-weight-semibold;
+  line-height: 1.35;
+  color: $color-text;
+}
+
+p {
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  color: $color-text;
+}

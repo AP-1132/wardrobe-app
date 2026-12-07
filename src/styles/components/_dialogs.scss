@@ -1,0 +1,94 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(37, 43, 48, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+}
+
+.dialog {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-modal;
+  width: 100%;
+  max-width: 440px;
+  max-height: 85vh;
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &--wide {
+    max-width: 720px;
+  }
+
+  &__header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    line-height: 1;
+    color: $color-text-secondary;
+    cursor: pointer;
+    padding: $space-1;
+  }
+
+  &__scroll-body {
+    overflow-y: auto;
+    padding-right: $space-1;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+  }
+
+  &__message {
+    font-size: $font-size-body;
+    color: $color-text-secondary;
+  }
+
+  &__warning {
+    background-color: $color-warning-bg;
+    color: $color-warning-text;
+    border-radius: $radius-md;
+    padding: $space-3 $space-4;
+    font-size: $font-size-meta;
+  }
+
+  &__warning-heading {
+    font-weight: $font-weight-semibold;
+    margin-bottom: $space-1;
+    color: $color-warning-text;
+    font-size: $font-size-meta;
+  }
+
+  &__warning-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-3;
+    margin-top: $space-1;
+  }
+}

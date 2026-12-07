@@ -1,0 +1,255 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.workspace {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $color-canvas;
+
+  @include desktop-up {
+    flex-direction: row;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 72px;
+
+    @include desktop-up {
+      padding-bottom: 0;
+    }
+  }
+}
+
+.sidebar {
+  display: none;
+
+  @include desktop-up {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 240px;
+    flex-shrink: 0;
+    background-color: $color-surface;
+    border-right: 1px solid $color-border;
+    padding: $space-5 $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-2;
+    font-size: 1.125rem;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    min-height: $control-min-height;
+    padding: 0 $space-3;
+    border-radius: $radius-md;
+    font-size: $font-size-body;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    @include focus-visible-ring;
+
+    &:hover {
+      text-decoration: none;
+      background-color: $color-canvas;
+      color: $color-text;
+    }
+
+    &--active {
+      background-color: $color-active-tint;
+      color: $color-text;
+    }
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__section-label {
+    font-size: 11px;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.04em;
+    color: $color-text-secondary;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-1;
+    border-radius: $radius-md;
+    color: $color-text;
+
+    &:hover {
+      text-decoration: none;
+      background-color: $color-canvas;
+    }
+  }
+
+  &__user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__user-name {
+    font-size: $font-size-body;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+  }
+
+  &__user-meta {
+    font-size: $font-size-meta;
+    color: $color-text-secondary;
+  }
+
+  &__logout {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    min-height: 40px;
+    padding: 0 $space-2;
+    background: transparent;
+    border: none;
+    border-radius: $radius-md;
+    font-size: $font-size-body;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    cursor: pointer;
+
+    @include focus-visible-ring;
+
+    &:hover {
+      background-color: $color-canvas;
+      color: $color-text;
+    }
+  }
+}
+
+.topbar {
+  height: 56px;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @include desktop-up {
+    padding: 0 $space-7;
+  }
+
+  &__mobile-brand {
+    font-size: 1.125rem;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+
+    @include desktop-up {
+      display: none;
+    }
+  }
+
+  &__breadcrumb {
+    display: none;
+
+    @include desktop-up {
+      display: inline;
+      font-size: $font-size-meta;
+      font-weight: $font-weight-medium;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: $color-active-tint;
+  color: $color-slate-blue;
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  flex-shrink: 0;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &--lg {
+    width: 60px;
+    height: 60px;
+    font-size: 1.25rem;
+  }
+}
+
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 64px;
+  background-color: $color-surface;
+  border-top: 1px solid $color-border;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  @include desktop-up {
+    display: none;
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &--active {
+      color: $color-slate-blue;
+    }
+  }
+}
